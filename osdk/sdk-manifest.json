@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-941-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9411",
+  "ontologySha256": "2a3163b01cb216461da0bf9e910aaba725a560731ac25501e1dd9246709f7630",
+  "ontologyMetadataSha256": "fec5bc74b67157a2c34f9267f1937850e0fe1d65985a48c5042d238f95ee2dde",
+  "sdkTreeSha256": "fdf9247251a49b38d19d47e46ab58f5b567cf8d0030ed0e74f7410a571794db4",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "44fca995dbd56d940d4791fe3cc3c3a3252abf3dfd4799f1860900c88ec62eb1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "24bd0849813aec1d56ed5e76c9b0b57483fd80550d54bd4d361bcb21d3090f9f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "341e86ba00c8ddd7d1147073e7be0ff075422b6f8ad194e23703ce73c8a6a771"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceGovernancePhase.ts",
+      "sha256": "8f7b5c56ad2130d8ef5ad0325474546089b4d1ac4f4dcdd2ac63e94eca9a6873"
+    },
+    {
+      "path": "sdk/ontology/actions/conductRegulatoryAssessment.ts",
+      "sha256": "19fc174fc23284b17fdf91718b98e69190dfcd23fc361a64c0b779fab1427a3c"
+    },
+    {
+      "path": "sdk/ontology/actions/fileLobbyingRegistration.ts",
+      "sha256": "ecc2b7cc70b7bc153ebde0f535c877a04a466ce30d7d5191520b3dd588591bef"
+    },
+    {
+      "path": "sdk/ontology/actions/publishAdvocacyPosition.ts",
+      "sha256": "be11adeb3e2df6b5bea91513a26ee439742a20c31e0b20e2a81c09793e504923"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMemberEnrollment.ts",
+      "sha256": "504bdc66bd8c439dfe50f58b3f949d17a91eda7721b96e08e96de80c96f762c2"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAuditEntry.ts",
+      "sha256": "a21988b5247dfbaa54e363a51f25ffca946968ac52577a7311dc0cde7d7b8bac"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c073b4e55c9cca8e6071f46974ecdee1f4e23ca832d147d5501a2e27d523b25e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "222f673fc98d9a5ff3d3db785bca274edaaf8e49f09a42ef9e5c5a70446b0562"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvocacyPosition.ts",
+      "sha256": "a60936eaf0831d56283d8ecdffd514bd3b3d4f1cacc8bededa1e7986533a02b2"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "e5eb25a2571377c30ca8750fb48de29f3047dc953cb6da6975f3d3e135421f39"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePhase.ts",
+      "sha256": "914b7a5963552bd352a85241d92e6bacdef86a8d0da91fb360f53fbbc9d20e42"
+    },
+    {
+      "path": "sdk/ontology/objects/LobbyingRegistration.ts",
+      "sha256": "0447d9ba6ec16c23998c66373f2799506f2ee1da233b9ace18306a577aa6277e"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberEnrollment.ts",
+      "sha256": "ff6218b13879411b620d36e174922e1bf965bc1be69870eceaad28f74277b22a"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "28e3ce9ee72292fdcec01a1be563a49b6722b9686ca54caa3e470c765ed7429b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
