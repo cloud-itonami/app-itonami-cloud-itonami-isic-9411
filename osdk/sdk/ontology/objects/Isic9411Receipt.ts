@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemberEnrollment } from './MemberEnrollment.js';
-import type { LobbyingRegistration } from './LobbyingRegistration.js';
-import type { AdvocacyPosition } from './AdvocacyPosition.js';
+import type { Isic9411SchemeEntry } from './Isic9411SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernancePhase {
+export namespace Isic9411Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCurrent'
-    | 'phaseId'
-    | 'phaseName'
-    | 'positionId'
-    | 'registrationId'
-    | 'sequenceOrder'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly enrollmentRecords: $SingleLinkAccessor<MemberEnrollment>;
-    readonly positionRecords: $SingleLinkAccessor<AdvocacyPosition>;
-    readonly registrationRecords: $SingleLinkAccessor<LobbyingRegistration>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9411SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace GovernancePhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,45 +70,39 @@ export namespace GovernancePhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCurrent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionId'
+     *   display name: 'RootCid'
      */
-    readonly positionId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly registrationId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'StorageBackend'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,38 +115,44 @@ export namespace GovernancePhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernancePhase, GovernancePhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9411Receipt, Isic9411Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernancePhase.Props = keyof GovernancePhase.Props,
-  > = $Osdk.Instance<GovernancePhase, OPTIONS, K>;
+    K extends keyof Isic9411Receipt.Props = keyof Isic9411Receipt.Props,
+  > = $Osdk.Instance<Isic9411Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernancePhase.Props = keyof GovernancePhase.Props,
+    K extends keyof Isic9411Receipt.Props = keyof Isic9411Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernancePhase extends $ObjectTypeDefinition {
+export interface Isic9411Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernancePhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isic9411Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernancePhase.ObjectSet;
-    props: GovernancePhase.Props;
-    linksType: GovernancePhase.Links;
-    strictProps: GovernancePhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'GovernancePhase';
-    description: 'A named phase in the association-governance lifecycle, tracking progression through intake, assessment, registration, and publication stages.';
-    displayName: 'Association Governance Phase';
+    objectSet: Isic9411Receipt.ObjectSet;
+    props: Isic9411Receipt.Props;
+    linksType: Isic9411Receipt.Links;
+    strictProps: Isic9411Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9411Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9411.';
+    displayName: 'ISIC-9411 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,26 +160,24 @@ export interface GovernancePhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enrollmentRecords: $ObjectMetadata.Link<MemberEnrollment, false>;
-      positionRecords: $ObjectMetadata.Link<AdvocacyPosition, false>;
-      registrationRecords: $ObjectMetadata.Link<LobbyingRegistration, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9411SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,12 +193,6 @@ export interface GovernancePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -224,45 +205,39 @@ export interface GovernancePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrent'
+       *   display name: 'OntologyVerificationState'
        */
-      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ReceiptId'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionId'
+       *   display name: 'RootCid'
        */
-      positionId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'SchemeEntryId'
        */
-      registrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'StorageBackend'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -275,22 +250,28 @@ export interface GovernancePhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernancePhase';
+    rid: 'ri.Isic9411Receipt';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernancePhase = {
+export const Isic9411Receipt = {
   type: 'object',
-  apiName: 'GovernancePhase',
+  apiName: 'Isic9411Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernancePhase',
+    rid: 'ri.Isic9411Receipt',
   },
-} satisfies GovernancePhase & { internalDoNotUseMetadata: { rid: string } } as GovernancePhase;
+} satisfies Isic9411Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9411Receipt;

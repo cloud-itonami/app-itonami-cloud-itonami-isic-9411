@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernancePhase } from './GovernancePhase.js';
+import type { Isic9411ConceptNode } from './Isic9411ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdvocacyPosition {
+export namespace Isic9411CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'endorsementCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'policyArea'
-    | 'positionId'
-    | 'positionTitle'
-    | 'publicationDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phaseRecord: GovernancePhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9411ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace AdvocacyPosition {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EndorsementCount'
+     *   display name: 'EgressPermitted'
      */
-    readonly endorsementCount: $PropType['integer'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace AdvocacyPosition {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'MappingRelation'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyArea'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyArea: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly positionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionTitle'
+     *   display name: 'TargetConceptCode'
      */
-    readonly positionTitle: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace AdvocacyPosition {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdvocacyPosition, AdvocacyPosition.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9411CrosswalkEdge, Isic9411CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvocacyPosition.Props = keyof AdvocacyPosition.Props,
-  > = $Osdk.Instance<AdvocacyPosition, OPTIONS, K>;
+    K extends keyof Isic9411CrosswalkEdge.Props = keyof Isic9411CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9411CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvocacyPosition.Props = keyof AdvocacyPosition.Props,
+    K extends keyof Isic9411CrosswalkEdge.Props = keyof Isic9411CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdvocacyPosition extends $ObjectTypeDefinition {
+export interface Isic9411CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdvocacyPosition';
-  primaryKeyApiName: 'positionId';
+  apiName: 'Isic9411CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdvocacyPosition.ObjectSet;
-    props: AdvocacyPosition.Props;
-    linksType: AdvocacyPosition.Links;
-    strictProps: AdvocacyPosition.StrictProps;
-    requiredProps: 'positionId';
-    apiName: 'AdvocacyPosition';
-    description: 'A published policy or advocacy position taken by the membership organization on behalf of its members.';
-    displayName: 'Public Advocacy Position';
+    objectSet: Isic9411CrosswalkEdge.ObjectSet;
+    props: Isic9411CrosswalkEdge.Props;
+    linksType: Isic9411CrosswalkEdge.Links;
+    strictProps: Isic9411CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9411CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9411 concepts to external registries.';
+    displayName: 'ISIC-9411 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface AdvocacyPosition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phaseRecord: $ObjectMetadata.Link<GovernancePhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9411ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'positionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface AdvocacyPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndorsementCount'
+       *   display name: 'EgressPermitted'
        */
-      endorsementCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface AdvocacyPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'MappingRelation'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyArea'
+       *   display name: 'OntologyVerificationState'
        */
-      policyArea: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      positionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionTitle'
+       *   display name: 'TargetConceptCode'
        */
-      positionTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'TargetSchemeCode'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface AdvocacyPosition extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdvocacyPosition';
+    rid: 'ri.Isic9411CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'positionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdvocacyPosition = {
+export const Isic9411CrosswalkEdge = {
   type: 'object',
-  apiName: 'AdvocacyPosition',
+  apiName: 'Isic9411CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'positionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdvocacyPosition',
+    rid: 'ri.Isic9411CrosswalkEdge',
   },
-} satisfies AdvocacyPosition & { internalDoNotUseMetadata: { rid: string } } as AdvocacyPosition;
+} satisfies Isic9411CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9411CrosswalkEdge;
